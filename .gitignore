@@ -1,0 +1,10 @@
+node_modules
+.env
+.env*.local
+.next
+.vercel
+.netlify
+apps/agent/dist
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

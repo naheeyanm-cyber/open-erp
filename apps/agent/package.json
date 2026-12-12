@@ -1,0 +1,60 @@
+{
+  "name": "openhr-agent",
+  "productName": "OpenHR Tracker",
+  "version": "0.1.0",
+  "description": "Desktop time tracker for OpenHR: work hours, app/website activity and screenshots.",
+  "main": "src/main.mjs",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "get-windows": "^9.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.openhr.tracker",
+    "productName": "OpenHR Tracker",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/get-windows/**"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "extendInfo": {
+        "NSScreenCaptureUsageDescription": "OpenHR takes periodic screenshots while you are tracking time, as set by your employer."
+      }
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "get-windows@9.3.0": true
+  }
+}
